@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base layer customizations */
+@layer base {
+  html, body, #root { height: 100%; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --text-color: theme(colors.neutral.800);
+    --muted-color: theme(colors.neutral.600);
+    --chart-grid: rgba(0,0,0,0.06);
+    --chart-text: theme(colors.neutral.700);
+  }
+  .dark :root, .dark {
+    --text-color: theme(colors.slate.100);
+    --muted-color: theme(colors.slate.300);
+    --chart-grid: rgba(255,255,255,0.12);
+    --chart-text: theme(colors.slate.200);
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .card {
+    @apply rounded-2xl border bg-white/80 border-white/60 backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.08)] dark:bg-slate-900/70 dark:border-white/10 dark:shadow-[0_20px_40px_rgba(0,0,0,0.6)];
+  }
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn text-white bg-gradient-to-r from-fuchsia-500 via-brand-500 to-sky-500 hover:from-fuchsia-600 hover:via-brand-600 hover:to-sky-600 shadow-[0_8px_20px_rgba(59,130,246,0.35)] focus:outline-none focus:ring-4 focus:ring-sky-200/60 dark:shadow-[0_8px_20px_rgba(59,130,246,0.25)];
+  }
+  .btn-ghost {
+    @apply btn bg-white/60 hover:bg-white/80 border border-white/60 backdrop-blur-xl dark:bg-slate-800/60 dark:hover:bg-slate-800/80 dark:border-white/10;
+  }
+  /* Inputs */
+  .input {
+    @apply w-full rounded-xl border border-neutral-200 bg-white placeholder:text-neutral-400 px-3 py-2 focus:outline-none focus:ring-4 focus:ring-sky-200/60 focus:border-brand-400 dark:bg-slate-800 dark:border-slate-700 dark:placeholder:text-neutral-400;
+  }
+  .label {
+    @apply block text-sm font-medium text-neutral-700 mb-1 dark:text-slate-200;
+  }
+  /* Tags */
+  .tag {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold shadow-sm;
+  }
+  .tag-pending { @apply bg-amber-200/70 text-amber-900 dark:bg-amber-400/20 dark:text-amber-200; }
+  .tag-done { @apply bg-emerald-200/70 text-emerald-900 dark:bg-emerald-400/20 dark:text-emerald-200; }
+}
